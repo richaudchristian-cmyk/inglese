@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English Practice</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2433;--mut:#6b7385;--acc:#2f5bd6;--acc-ink:#fff;--bd:#dcd8cc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141821;--card:#1e2430;--ink:#eef0f5;--mut:#9aa3b5;--acc:#6f93ff;--acc-ink:#0d1220;--bd:#323a4b}}
+:root[data-theme="dark"]{--bg:#141821;--card:#1e2430;--ink:#eef0f5;--mut:#9aa3b5;--acc:#6f93ff;--acc-ink:#0d1220;--bd:#323a4b}
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:8px 0 4px}
+p.sub{color:var(--mut);margin:0 0 20px}
+.grid{display:grid;gap:12px}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--ink);border-radius:14px;padding:16px 18px;text-align:left;font-size:1.1rem;font-weight:600}
+button:active{transform:scale(.98)}
+button.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);text-align:center}
+button.ghost{text-align:center;font-weight:500}
+.back{background:none;border:none;padding:6px 0;color:var(--acc);font-size:1rem;font-weight:600;margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:28px 16px;text-align:center;margin:16px 0;min-height:140px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.big{font-size:2.6rem;font-weight:700;word-break:break-word;line-height:1.15}
+.big.sm{font-size:1.9rem}
+.sol{color:var(--acc);font-size:1.4rem;font-weight:600;min-height:1.6em}
+.hint{color:var(--mut);font-size:.95rem}
+.row{display:grid;gap:10px}
+:root{--ok:#1f9d55;--ko:#d64545;--onc:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ok:#3ecf7a;--ko:#ff6b6b;--onc:#0d1220}}
+:root[data-theme="dark"]{--ok:#3ecf7a;--ko:#ff6b6b;--onc:#0d1220}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.bar .back{margin:0}
+.pills{display:flex;gap:6px}
+.pill{border:2px solid;border-radius:999px;padding:4px 10px;font-weight:700;font-size:.95rem;white-space:nowrap}
+.pill.g{color:var(--ok)}.pill.r{color:var(--ko)}.pill.b{color:var(--acc)}
+button.sv{padding:24px 18px;font-size:1.4rem;letter-spacing:.05em;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.two button{text-align:center}
+button.ok{background:var(--ok);color:var(--onc);border-color:var(--ok)}
+button.ko{background:var(--ko);color:var(--onc);border-color:var(--ko)}
+button.wa{background:#1fa855;color:#fff;border-color:#1fa855;text-align:center}
+button.anon{background:#5b5ce6;color:#fff;border-color:#5b5ce6;text-align:center}
+.msg{font-size:1.15rem;line-height:1.4;font-weight:600;margin-top:6px}
+.name-inp{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--ink);font:inherit;font-size:1rem;margin-top:6px}
+.err-box{text-align:left;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:.92rem}
+.err-box h3{margin:0 0 8px;font-size:1rem;color:var(--ko)}
+.err-list{margin:0;padding-left:18px;display:grid;gap:6px}
+.err-list li{line-height:1.35}
+.err-cat{color:var(--mut);font-size:.82rem}
+.status-note{font-size:.92rem;font-weight:600;color:var(--ok);min-height:1.2em;text-align:center}
+button:disabled{opacity:.35;cursor:default}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// === CONFIGURAZIONE INVIO ANONIMO ===
+// Incolla qui l'URL della tua Web App Google Apps Script (es. "https://script.google.com/macros/s/XXXX/exec")
+var ANON_ENDPOINT = "https://script.google.com/macros/s/AKfycbxUw_T5eTkRBZzKVZbW6i16_f2NMLflTYlnGH7dBSxvoCr0NS-qJqIha7LY755ctiq1/exec";
+// ===================================
+
+var W=["beautiful","friend","necessary","island","knowledge","vegetable","Wednesday","through","neighbour","restaurant","language","comfortable","address","environment","library","answer","believe","calendar","chocolate","daughter","enough","favourite","government","height","interesting","jewellery","kitchen","laugh","machine","mountain","naughty","orange","people","queue","receive","scissors","separate","strength","tomorrow","umbrella","weather","yacht","bicycle","breakfast","cupboard","dangerous","early","foreign","guitar","honest","hospital","important","journey","listen","medicine","minute","nephew","ocean","opposite","pencil","question","sandwich","schedule","special","square","squirrel","strange","suddenly","teacher","thousand","tongue","travel","wardrobe","wrong","young","build","clothes","country","exercise","garden","holiday","husband","knife","mirror","pigeon","pretty","sugar","engineer"];
+var MONTHS=[["gennaio","January"],["febbraio","February"],["marzo","March"],["aprile","April"],["maggio","May"],["giugno","June"],["luglio","July"],["agosto","August"],["settembre","September"],["ottobre","October"],["novembre","November"],["dicembre","December"]];
+var SEAS=[["primavera","Spring"],["estate","Summer"],["autunno","Autumn"],["inverno","Winter"]];
+var DAYS=[["domenica","Sunday"],["lunedì","Monday"],["martedì","Tuesday"],["mercoledì","Wednesday"],["giovedì","Thursday"],["venerdì","Friday"],["sabato","Saturday"]];
+var app=document.getElementById("app");
+function R(n){return Math.floor(Math.random()*n)}
+function pick(a){return a[R(a.length)]}
+function ord(n){var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
+var ones=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+var tens=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+function below100(n){return n<20?ones[n]:tens[Math.floor(n/10)]+(n%10?"-"+ones[n%10]:"")}
+function words(n){
+  if(n<100)return below100(n);
+  var out=[],th=Math.floor(n/1000),h=Math.floor((n%1000)/100),r=n%100;
+  if(th)out.push(ones[th]+" thousand");
+  if(h)out.push(ones[h]+" hundred");
+  if(r)out.push((th||h?"and ":"")+below100(r));
+  return out.join(" ");
+}
+function alt(n){
+  if(n<1000||n%1000===0)return "";
+  var a=Math.floor(n/100),b=n%100,s;
+  if(b===0)s=below100(a)+" hundred";
+  else if(b<10)s=below100(a)+" oh "+ones[b];
+  else s=below100(a)+" "+below100(b);
+  return " — or: "+s;
+}
+var MODES={
+  spelling:{title:"Spelling",gen:function(){var w=pick(W);return{main:w,speak:w,note:"Fai lo spelling della parola"}}},
+  numeri:{title:"Numeri",gen:function(){var n=R(10000);return{main:String(n),sol:words(n)+alt(n),note:"Dì il numero in inglese"}}},
+  ora:{title:"Ora",gen:function(){var h=R(24),m=R(60);return{main:(h<10?"0":"")+h+":"+(m<10?"0":"")+m,note:"Dì l’ora in inglese"}}},
+  mesi:{title:"Mesi",gen:function(){var x=pick(MONTHS);return{main:x[0],sol:x[1],note:"Traduci in inglese"}}},
+  stagioni:{title:"Stagioni",gen:function(){var x=pick(SEAS);return{main:x[0],sol:x[1],note:"Traduci in inglese"}}},
+  giorni:{title:"Giorni della settimana",gen:function(){var x=pick(DAYS);return{main:x[0],sol:x[1],note:"Traduci in inglese"}}},
+  completo:{title:"Data completa",gen:function(){
+    var y=1900+R(126),m=R(12),dim=new Date(y,m+1,0).getDate(),d=1+R(dim),wd=new Date(y,m,d).getDay();
+    return{main:DAYS[wd][0]+", "+d+" "+MONTHS[m][0]+" "+y,small:true,sol:DAYS[wd][1]+", "+ord(d)+" "+MONTHS[m][1]+" "+y,note:"Traduci e leggi la data in inglese"}}}
+};
+var BACK={plurali:"home",beconj:"be",betrad:"be",haveconj:"have",havetrad:"have"};
+var BE=[["io","sono","I","am","I’m","I’m not"],["tu","sei","you","are","you’re","you aren’t / you’re not"],["lui","è","he","is","he’s","he isn’t / he’s not"],["lei","è","she","is","she’s","she isn’t / she’s not"],["esso/essa","è","it","is","it’s","it isn’t / it’s not"],["noi","siamo","we","are","we’re","we aren’t / we’re not"],["voi","siete","you","are","you’re","you aren’t / you’re not"],["loro","sono","they","are","they’re","they aren’t / they’re not"]];
+var HV=[["io","ho","I","have","do"],["tu","hai","you","have","do"],["lui","ha","he","has","does"],["lei","ha","she","has","does"],["esso/essa","ha","it","has","does"],["noi","abbiamo","we","have","do"],["voi","avete","you","have","do"],["loro","hanno","they","have","do"]];
+var FORMS=["Affermazione","Domanda","Negazione"];
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function lc(s){return s==="I"?s:s.toLowerCase()}
+function art(w){return /^[aeiou]/.test(w)?"an ":"a "}
+var N=[["house","houses","una casa","case","f",0],["car","cars","una macchina","macchine","f",0],["book","books","un libro","libri","m",0],["tree","trees","un albero","alberi","m",0],["bike","bikes","una bicicletta","biciclette","f",0],["room","rooms","una stanza","stanze","f",0],["garden","gardens","un giardino","giardini","m",0],["window","windows","una finestra","finestre","f",0],["door","doors","una porta","porte","f",0],["kitchen","kitchens","una cucina","cucine","f",0],["radio","radios","una radio","radio","f",0],["steering wheel","steering wheels","un volante","volanti","m",1],["cover","covers","una copertina","copertine","f",1],["picture","pictures","un’immagine","immagini","f",0],["branch","branches","un ramo","rami","m",1],["nest","nests","un nido","nidi","m",1],["bell","bells","un campanello","campanelli","m",1],["basket","baskets","un cestino","cestini","m",1],["wheel","wheels","una ruota","ruote","f",0],["table","tables","un tavolo","tavoli","m",0],["fork","forks","una forchetta","forchette","f",1],["spoon","spoons","un cucchiaio","cucchiai","m",1],["knife","knives","un coltello","coltelli","m",1],["plate","plates","un piatto","piatti","m",0],["glass","glasses","un bicchiere","bicchieri","m",1],["chair","chairs","una sedia","sedie","f",0],["pen","pens","una penna","penne","f",0],["pencil","pencils","una matita","matite","f",0],["bag","bags","una borsa","borse","f",0],["bottle","bottles","una bottiglia","bottiglie","f",1],["umbrella","umbrellas","un ombrello","ombrelli","m",0],["key","keys","una chiave","chiavi","f",0],["clock","clocks","un orologio","orologi","m",1],["backpack","backpacks","uno zaino","zaini","m",1],["orange","oranges","un’arancia","arance","f",0],["mirror","mirrors","uno specchio","specchi","m",1],["screwdriver","screwdrivers","un cacciavite","cacciaviti","m",1],["phone","phones","un telefono","telefoni","m",0],["lamp","lamps","una lampada","lampade","f",0],["box","boxes","una scatola","scatole","f",0],["hat","hats","un cappello","cappelli","m",1],["sofa","sofas","un divano","divani","m",1]];
+var NM={};N.forEach(function(n){NM[n[0]]=n});
+var DEM=[["this","questo","questa"],["these","questi","queste"],["that","quello","quella"],["those","quelli","quelle"]];
+var OW=[["house",["questa casa","queste case","quella casa","quelle case"],["garden","window","kitchen"]],["car",["questa macchina","queste macchine","quella macchina","quelle macchine"],["radio","door","steering wheel"]],["book",["questo libro","questi libri","quel libro","quei libri"],["cover","picture"]],["tree",["quest’albero","questi alberi","quell’albero","quegli alberi"],["branch","nest"]],["bike",["questa bicicletta","queste biciclette","quella bicicletta","quelle biciclette"],["bell","basket","wheel"]],["room",["questa stanza","queste stanze","quella stanza","quelle stanze"],["window","door","table"]]];
+MODES.beconj={title:"To Be · Coniugazione",gen:function(){
+  var p=pick(BE),f=pick(FORMS),it,sol;
+  if(f==="Affermazione"){it=p[0]+" "+p[1];sol=cap(p[2])+" "+p[3]+" ("+p[4]+")"}
+  else if(f==="Negazione"){it=p[0]+" non "+p[1];sol=cap(p[2])+" "+p[3]+" not ("+p[5]+")"}
+  else{it=p[0]+" "+p[1]+"?";sol=cap(p[3])+" "+p[2]+"?"}
+  return{main:it,sol:sol,note:f+": traduci in inglese"+(p[2]==="it"?" (esso/essa = cosa o animale)":"")}}};
+MODES.haveconj={title:"To Have · Coniugazione",gen:function(){
+  var p=pick(HV),f=pick(FORMS),it,sol,d=p[3]==="has"?"hasn’t":"haven’t",hc={I:"I’ve",you:"you’ve",he:"he’s",she:"she’s",it:"it’s",we:"we’ve",they:"they’ve"};
+  if(f==="Affermazione"){it=p[0]+" "+p[1];sol=cap(p[2])+" "+p[3]+" (got) — "+cap(hc[p[2]])+" (got)"}
+  else if(f==="Negazione"){it=p[0]+" non "+p[1];sol=cap(p[2])+" "+p[3]+" not (got) — "+cap(p[2])+" "+d+" (got)"}
+  else{it=p[0]+" "+p[1]+"?";sol=cap(p[3])+" "+p[2]+" (got)?"}
+  return{main:it,sol:sol,note:f+": traduci in inglese"+(p[2]==="it"?" (esso/essa = cosa o animale)":"")}}};
+MODES.betrad={title:"To Be · Traduzione",gen:function(){
+  var d=pick(DEM),n=pick(N),pl=d[0]==="these"||d[0]==="those",dem=n[4]==="f"?d[2]:d[1],it,en,h=" ("+(pl?n[1]:n[0])+")";
+  if(pl){it=cap(dem)+" sono "+n[3]+h;en=cap(d[0])+" are "+n[1]}
+  else{it=cap(dem)+" è "+n[2]+h;en=cap(d[0])+" is "+art(n[0])+n[0]}
+  return{main:it+".",small:true,sol:en+".",note:"Traduci in inglese"}}};
+MODES.havetrad={title:"To Have · Traduzione",gen:function(){
+  var o=pick(OW),i=R(4),pl=i%2===1,own=NM[o[0]],pt=NM[pick(o[2])],
+  it=cap(o[1][i])+" ("+(pl?own[1]:own[0])+")"+(pl?" hanno ":" ha ")+pt[2]+" ("+pt[0]+")",
+  en=["This","These","That","Those"][i]+" "+(pl?own[1]+" have (got) ":own[0]+" has (got) ")+art(pt[0])+pt[0];
+  return{main:it+".",small:true,sol:en+".",note:"Traduci in inglese"}}};
+function home(){
+  app.innerHTML='<h1>English Practice</h1><p class="sub">Scegli un argomento</p><div class="grid">'+
+  '<button data-go="spelling">🔤 Spelling</button>'+
+  '<button data-go="numeri">🔢 Numeri</button>'+
+  '<button data-go="tempo">🕒 Tempo</button>'+
+  '<button data-go="be">📘 Verbo To Be</button>'+
+  '<button data-go="have">📗 Verbo To Have</button>'+
+  '<button data-go="plurali">📚 Plurali</button>'+
+  '<button data-go="verifica">✅ Verifica</button></div>';
+  bind();
+}
+function tempo(){
+  app.innerHTML='<button class="back" data-go="home">← Indietro</button><h1>Tempo</h1><p class="sub">Scegli una sezione</p><div class="grid">'+
+  '<button data-go="ora">Ora</button><button data-go="mesi">Mesi</button><button data-go="stagioni">Stagioni</button>'+
+  '<button data-go="giorni">Giorni della settimana</button><button data-go="completo">Completo</button></div>';
+  bind();
+}
+var PL=[];
+function pa(t,s){s.split(" ").forEach(function(x){var p=x.split("/");PL.push([p[0],p[1],t])})}
+pa("regolare (+s)","book/books cat/cats dog/dogs car/cars pen/pens house/houses student/students apple/apples day/days boy/boys key/keys toy/toys tree/trees flower/flowers piano/pianos photo/photos radio/radios");
+pa("regola particolare (+es)","box/boxes bus/buses church/churches watch/watches dish/dishes brush/brushes glass/glasses fox/foxes class/classes bench/benches wish/wishes kiss/kisses quiz/quizzes");
+pa("regola particolare (y → ies)","baby/babies city/cities country/countries story/stories family/families lady/ladies party/parties fly/flies berry/berries dictionary/dictionaries");
+pa("regola particolare (f/fe → ves)","knife/knives leaf/leaves wolf/wolves shelf/shelves wife/wives life/lives loaf/loaves thief/thieves half/halves calf/calves");
+pa("regola particolare (o → oes)","potato/potatoes tomato/tomatoes hero/heroes echo/echoes");
+pa("irregolare","man/men woman/women child/children foot/feet tooth/teeth mouse/mice person/people goose/geese ox/oxen sheep/sheep fish/fish deer/deer cactus/cacti");
+pa("regolare (+s)","chair/chairs desk/desks window/windows door/doors bag/bags phone/phones table/tables lamp/lamps bed/beds pencil/pencils teacher/teachers doctor/doctors nurse/nurses farmer/farmers driver/drivers singer/singers player/players friend/friends brother/brothers sister/sisters mother/mothers father/fathers uncle/uncles aunt/aunts cousin/cousins parent/parents girl/girls bird/birds horse/horses cow/cows pig/pigs rabbit/rabbits duck/ducks lion/lions tiger/tigers monkey/monkeys elephant/elephants snake/snakes frog/frogs bee/bees ant/ants spider/spiders egg/eggs cake/cakes cookie/cookies banana/bananas lemon/lemons grape/grapes pear/pears carrot/carrots onion/onions cup/cups bowl/bowls pot/pots pan/pans plate/plates fork/forks spoon/spoons bottle/bottles kitchen/kitchens bridge/bridges road/roads street/streets shop/shops market/markets school/schools hotel/hotels hospital/hospitals museum/museums park/parks garden/gardens island/islands river/rivers mountain/mountains lake/lakes cloud/clouds star/stars planet/planets moon/moons ship/ships boat/boats train/trains plane/planes bike/bikes truck/trucks wheel/wheels engine/engines ticket/tickets letter/letters email/emails stamp/stamps coin/coins card/cards gift/gifts ring/rings shoe/shoes sock/socks shirt/shirts coat/coats hat/hats glove/gloves boot/boots pocket/pockets button/buttons idea/ideas problem/problems question/questions answer/answers lesson/lessons exercise/exercises word/words sentence/sentences number/numbers song/songs movie/movies game/games ball/balls team/teams goal/goals hand/hands finger/fingers arm/arms leg/legs eye/eyes ear/ears nose/noses mouth/mouths head/heads face/faces cheek/cheeks week/weeks month/months year/years hour/hours minute/minutes holiday/holidays journey/journeys valley/valleys turkey/turkeys donkey/donkeys video/videos zoo/zoos kangaroo/kangaroos studio/studios memo/memos roof/roofs cliff/cliffs belief/beliefs chief/chiefs");
+pa("regola particolare (+es)","address/addresses boss/bosses business/businesses bush/bushes match/matches sandwich/sandwiches beach/beaches peach/peaches inch/inches lunch/lunches branch/branches lens/lenses gas/gases bonus/bonuses circus/circuses virus/viruses tax/taxes mix/mixes wax/waxes dress/dresses princess/princesses actress/actresses waitress/waitresses mattress/mattresses witch/witches ditch/ditches coach/coaches crash/crashes flash/flashes radish/radishes stitch/stitches bunch/bunches");
+pa("regola particolare (y → ies)","library/libraries body/bodies puppy/puppies bunny/bunnies cherry/cherries strawberry/strawberries factory/factories university/universities secretary/secretaries sky/skies hobby/hobbies penny/pennies army/armies diary/diaries enemy/enemies theory/theories memory/memories copy/copies history/histories fairy/fairies pony/ponies spy/spies candy/candies category/categories");
+pa("regola particolare (f/fe → ves)","self/selves elf/elves scarf/scarves");
+pa("regola particolare (o → oes)","torpedo/torpedoes veto/vetoes");
+pa("irregolare","louse/lice crisis/crises analysis/analyses basis/bases phenomenon/phenomena criterion/criteria bacterium/bacteria fungus/fungi thesis/theses hypothesis/hypotheses axis/axes datum/data medium/media aircraft/aircraft series/series species/species salmon/salmon trout/trout bison/bison moose/moose mother-in-law/mothers-in-law brother-in-law/brothers-in-law passer-by/passers-by policeman/policemen snowman/snowmen postman/postmen gentleman/gentlemen businessman/businessmen");
+var PD=[],PLAST=null;
+MODES.plurali={title:"Plurali",gen:function(){
+  if(!PD.length){PD=PL.slice();for(var i=PD.length-1;i>0;i--){var j=R(i+1),t=PD[i];PD[i]=PD[j];PD[j]=t}
+    if(PD.length>1&&PD[PD.length-1]===PLAST){var k=R(PD.length-1),u=PD[k];PD[k]=PD[PD.length-1];PD[PD.length-1]=u}}
+  var x=PD.pop();PLAST=x;
+  return{main:x[0],sol:x[1]+" — "+x[2],note:"Dì il plurale"}}};
+var QK=["spelling","numeri","ora","mesi","stagioni","giorni","completo","beconj","betrad","haveconj","havetrad","plurali"];
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=R(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+function tw(h,m){
+  var h12=function(x){return below100(x%12||12)},p;
+  if(m===0)p=h12(h)+" o’clock";
+  else if(m===15)p="a quarter past "+h12(h);
+  else if(m===30)p="half past "+h12(h);
+  else if(m===45)p="a quarter to "+h12(h+1);
+  else if(m<30)p=below100(m)+" past "+h12(h);
+  else p=below100(60-m)+" to "+h12(h+1);
+  return p+(h<12?" (a.m.)":" (p.m.)");
+}
+function makeQ(key){
+  var q=MODES[key].gen();
+  if(key==="spelling")q.sol=q.main.toUpperCase().split("").join(" – ");
+  if(key==="ora"){var t=q.main.split(":");q.sol=tw(+t[0],+t[1])}
+  q.k=key;
+  q.cat=MODES[key].title;
+  return q;
+}
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function cheer(n){
+  if(n===20)return pick([
+    "Venti su venti! Quante soddisfazioni che mi stai dando! 🌟",
+    "Perfetto, nemmeno un errore! Sono davvero orgoglioso di te! 🏆",
+    "Che risultato incredibile! Hai fatto un lavoro impeccabile, bravissimo! 🎉",
+    "Tutto giusto! Si vede quanto ti sei impegnato, complimenti! 👏",
+    "Punteggio pieno! Così mi fai fare un figurone con tutti! 😄"]);
+  if(n>=18)return pick([
+    "Ottimo lavoro! Sei quasi perfetto: ancora un piccolo passo e fai il massimo. Continua così! 👏",
+    "Bravissimo! Solo una sbavatura, ma il livello è davvero alto. 🌟",
+    "Quasi impeccabile! Un errorino da niente: la prossima volta fai en plein. 🎯",
+    "Che bel risultato! Si vede che hai studiato. Ancora un pizzico di attenzione e sei al top. 💫",
+    "Complimenti, ci sei quasi! Un dettaglio da sistemare e arrivi alla perfezione. 😉"]);
+  if(n>=15)return pick([
+    "Sei sulla buona strada! Qualche errore di distrazione, ma sono certo che sai fare ancora meglio. 💪",
+    "Buon lavoro! Qualche svista qua e là, ma la direzione è giusta. Avanti così! 🚀",
+    "Bel risultato! Con un po’ più di attenzione puoi arrivare molto in alto. 🌈",
+    "Ci siamo quasi! Gli errori sono solo distrazioni: riprova e vedrai che sali ancora. 👍",
+    "Bravo, la strada è quella giusta! Ancora un po’ di concentrazione e fai il salto di qualità. ✨"]);
+  if(n>=12)return pick([
+    "Buon risultato, la base c’è! Ripassa le sezioni dove hai sbagliato e vedrai che migliori subito. 📚",
+    "Discreto! Hai già buone basi: un ripasso mirato sugli errori e il prossimo test andrà meglio. 🙂",
+    "Non male! Rivedi con calma le parti dove hai esitato e farai passi avanti. 🔍",
+    "Stai andando bene, ma c’è margine per crescere. Ripassa gli errori e riprova! 🔁",
+    "Hai una buona base su cui costruire! Con un po’ di allenamento in più salirai di livello. 🧱"]);
+  if(n>=8)return pick([
+    "Stai facendo progressi, ma so che puoi fare di più. Un po’ di ripasso e ci siamo! 🌱",
+    "Il percorso è ancora in salita, ma ogni tentativo ti fa migliorare. Non mollare! 🌄",
+    "So che puoi fare meglio! Riprova la verifica e allenati sulle sezioni più difficili. 💡",
+    "Qualcosa da sistemare c’è, ma con costanza i risultati arrivano. Io credo in te! 🌟",
+    "Non scoraggiarti: ripassa un po’ e rifai la prova, vedrai la differenza! 🔄"]);
+  return pick([
+    "So che puoi fare di più! Se hai dubbi, al tuo rientro in classe chiedi a Christian e verificate insieme come aiutarti al meglio. 🤝",
+    "Non è il tuo giorno migliore, ma niente paura: in classe ne parli con Christian e trovate insieme il modo per aiutarti. 🤝",
+    "Sbagliando si impara! Al tuo rientro in classe chiedi a Christian: verificate insieme da dove ripartire. 🌱",
+    "Ogni passo conta, anche quelli difficili. Se qualcosa non è chiaro, chiedi a Christian in classe e lo vediamo insieme! 💬",
+    "Non scoraggiarti, so che puoi fare molto di più. Parlane con Christian al rientro in classe e costruite insieme un piano per migliorare. 💪"]);
+}
+function quiz(){
+  var keys=shuf(QK).concat(shuf(QK)).slice(0,20),qs=[],seen={},i,q,t,ok=0,ko=0,wrong=[];
+  for(i=0;i<20;i++){t=0;do{q=makeQ(keys[i]);t++}while(seen[q.k+q.main]&&t<8);seen[q.k+q.main]=1;qs.push(q)}
+  function result(){
+    var pct=Math.round(ok/20*100);
+    var errHtml="";
+    if(wrong.length){
+      errHtml='<div class="err-box"><h3>Domande da ripassare ('+wrong.length+')</h3><ul class="err-list">';
+      for(var j=0;j<wrong.length;j++){
+        errHtml+='<li><span class="err-cat">['+esc(wrong[j].cat)+']</span> <strong>'+esc(wrong[j].main)+'</strong> → '+esc(wrong[j].sol)+'</li>';
+      }
+      errHtml+='</ul></div>';
+    }else{
+      errHtml='<div class="hint">Nessun errore da ripassare! 🌟</div>';
+    }
+    app.innerHTML='<h1>Verifica completata</h1>'+
+    '<div class="card"><div class="big">'+ok+' / 20</div><div class="hint">Giuste: '+ok+' · Sbagliate: '+ko+' · '+pct+'%</div><div class="msg" id="rm"></div>'+errHtml+
+    '<input class="name-inp" id="sname" type="text" placeholder="Il tuo nome (solo per invio WhatsApp)"></div>'+
+    '<div class="row">'+
+    '<button class="wa" id="sendwa">💬 Invia dati WhatsApp</button>'+
+    '<button class="anon" id="sendanon">🔒 Invia dati anonimi</button>'+
+    '<div class="status-note" id="anonst"></div>'+
+    '<button class="pri" id="again">Rifai la verifica</button>'+
+    '<button class="ghost" id="menu">Torna al menu</button></div>';
+    document.getElementById("rm").textContent=cheer(ok);
+
+    document.getElementById("sendwa").onclick=function(){
+      var nome=document.getElementById("sname").value.trim();
+      var txt="Verifica English Practice"
+        +(nome?" ("+nome+")":"")
+        +"\nVoto finale: "+ok+"/20 ("+pct+"%)"
+        +"\nGiuste: "+ok+" | Sbagliate: "+ko;
+      if(wrong.length){
+        txt+="\n\nDomande sbagliate:";
+        for(var j=0;j<wrong.length;j++){
+          txt+="\n• ["+wrong[j].cat+"] "+wrong[j].main+" → "+wrong[j].sol;
+        }
+      }else{
+        txt+="\n\nNessun errore!";
+      }
+      window.open("https://wa.me/393475565859?text="+encodeURIComponent(txt),"_blank","noopener");
+    };
+
+    document.getElementById("sendanon").onclick=function(){
+      var btn=this;
+      var st=document.getElementById("anonst");
+      var payload={
+        timestamp:new Date().toISOString(),
+        errori:wrong.map(function(w){return{categoria:w.cat,domanda:w.main,soluzione:w.sol}})
+      };
+      if(!ANON_ENDPOINT){
+        var fallbackTxt="Errori anonimi (English Practice):";
+        if(wrong.length){
+          for(var j=0;j<wrong.length;j++){
+            fallbackTxt+="\n• ["+wrong[j].cat+"] "+wrong[j].main+" → "+wrong[j].sol;
+          }
+        }else{
+          fallbackTxt+=" nessun errore!";
+        }
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(fallbackTxt).catch(function(){});
+        }
+        st.textContent="Endpoint non ancora collegato: riepilogo anonimo copiato negli appunti!";
+        return;
+      }
+      btn.disabled=true;
+      st.textContent="Invio anonimo in corso...";
+      fetch(ANON_ENDPOINT,{
+        method:"POST",
+        mode:"no-cors",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify(payload)
+      }).then(function(){
+        st.textContent="✓ Dati anonimi inviati! Grazie per il contributo.";
+      }).catch(function(){
+        btn.disabled=false;
+        st.textContent="Errore di connessione durante l’invio. Riprova.";
+      });
+    };
+
+    document.getElementById("again").onclick=quiz;
+    document.getElementById("menu").onclick=function(){go("home")};
+  }
+  function draw(){
+    var n=ok+ko;
+    if(n>=20){result();return}
+    var q=qs[n];
+    app.innerHTML='<div class="bar"><button class="back" id="x">← Esci</button><div class="pills"><span class="pill g">✓ '+ok+'</span><span class="pill r">✗ '+ko+'</span><span class="pill b">'+n+'/20</span></div></div>'+
+    '<div class="card"><div class="hint" id="qn"></div><div class="hint" id="qt"></div><div class="big" id="qm"></div><div class="sol" id="qs"></div></div>'+
+    '<button class="pri sv" id="sv">SOLUZIONE</button>'+
+    '<div class="two"><button class="ok" id="gi" disabled>✓ Giusto</button><button class="ko" id="sb" disabled>✗ Sbagliato</button></div>';
+    document.getElementById("qn").textContent="Domanda "+(n+1)+" di 20";
+    document.getElementById("qt").textContent=q.note||"";
+    var m=document.getElementById("qm");
+    m.textContent=q.main;
+    m.className="big"+((q.small||q.main.length>16)?" sm":"");
+    document.getElementById("x").onclick=function(){go("home")};
+    document.getElementById("sv").onclick=function(){
+      document.getElementById("qs").textContent=q.sol||"";
+      this.disabled=true;
+      document.getElementById("gi").disabled=false;
+      document.getElementById("sb").disabled=false;
+    };
+    document.getElementById("gi").onclick=function(){ok++;draw()};
+    document.getElementById("sb").onclick=function(){wrong.push(q);ko++;draw()};
+    window.scrollTo(0,0);
+  }
+  draw();
+}
+function sub(k){
+  var t=k==="be"?"Verbo To Be":"Verbo To Have";
+  app.innerHTML='<button class="back" data-go="home">← Indietro</button><h1>'+t+'</h1><p class="sub">Scegli una sezione</p><div class="grid"><button data-go="'+k+'conj">Coniugazione</button><button data-go="'+k+'trad">Traduzione</button></div>';
+  bind();
+}
+function practice(key){
+  var M=MODES[key],cur=null,back=BACK[key]||((key==="spelling"||key==="numeri")?"home":"tempo");
+  app.innerHTML='<button class="back" data-go="'+back+'">← Indietro</button><h1>'+M.title+'</h1>'+
+  '<div class="card"><div class="hint" id="note"></div><div class="big" id="main"></div><div class="sol" id="sol"></div></div>'+
+  '<div class="row"><button class="pri" id="next">Nuovo</button><button class="ghost" id="show" hidden>Mostra soluzione</button><button class="ghost" id="say" hidden>🔊 Ascolta</button></div>';
+  function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+  function next(){
+    cur=M.gen();
+    var mainEl=document.getElementById("main");
+    mainEl.textContent=cur.main;
+    mainEl.className="big"+(cur.small?" sm":"");
+    document.getElementById("note").textContent=cur.note||"";
+    document.getElementById("sol").textContent="";
+    document.getElementById("show").hidden=!cur.sol;
+    document.getElementById("say").hidden=!cur.speak;
+  }
+  document.getElementById("next").onclick=next;
+  document.getElementById("show").onclick=function(){document.getElementById("sol").textContent=cur.sol};
+  document.getElementById("say").onclick=function(){say(cur.speak)};
+  next();
+  bind();
+}
+function bind(){
+  var b=app.querySelectorAll("[data-go]");
+  for(var i=0;i<b.length;i++)b[i].onclick=function(){go(this.getAttribute("data-go"))};
+}
+function go(k){
+  if(k==="home")home();else if(k==="tempo")tempo();else if(k==="be"||k==="have")sub(k);else if(k==="verifica")quiz();else practice(k);
+  window.scrollTo(0,0);
+}
+home();
+</script>
+</body>
+</html>
